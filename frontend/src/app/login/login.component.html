@@ -1,0 +1,94 @@
+﻿<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-4">
+    <div class="card mt-5">
+      <div class="card-header bg-primary text-white">
+        <h3 class="card-title mb-0 text-center">Login</h3>
+      </div>
+      <div class="card-body">
+        @if (errorMessage) {
+          <div class="alert alert-danger alert-dismissible fade show">
+            {{ errorMessage }}
+            <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+          </div>
+        }
+        
+        <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+          <div class="mb-3">
+            <label for="email" class="form-label">
+              <i class="fas fa-envelope me-2"></i>Email Address
+            </label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              [(ngModel)]="email"
+              name="email"
+              required
+              email
+              placeholder="you@example.com"
+              [class.is-invalid]="loginForm.submitted && loginForm.controls['email']?.invalid"
+            >
+            <div class="invalid-feedback" *ngIf="loginForm.submitted && loginForm.controls['email']?.invalid">
+              Please enter a valid email address
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="password" class="form-label">
+              <i class="fas fa-lock me-2"></i>Password
+            </label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              [(ngModel)]="password"
+              name="password"
+              required
+              minlength="6"
+              placeholder="Enter your password"
+              [class.is-invalid]="loginForm.submitted && loginForm.controls['password']?.invalid"
+            >
+            <div class="invalid-feedback" *ngIf="loginForm.submitted && loginForm.controls['password']?.invalid">
+              Password must be at least 6 characters
+            </div>
+          </div>
+          
+          <div class="d-grid gap-2">
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="isLoading"
+            >
+              @if (isLoading) {
+                <span class="spinner-border spinner-border-sm me-2"></span>
+                Signing in...
+              } @else {
+                <i class="fas fa-sign-in-alt me-2"></i>
+                Sign In
+              }
+            </button>
+          </div>
+        </form>
+        
+        <hr class="my-4">
+        
+        <div class="text-center">
+          <p class="mb-3">New to Event Management?</p>
+          <div class="d-grid gap-2">
+            <button class="btn btn-outline-primary" (click)="registerAsParticipant()">
+              <i class="fas fa-user-plus me-2"></i>
+              Register as Participant
+            </button>
+            <button class="btn btn-outline-success" (click)="registerAsOrganizer()">
+              <i class="fas fa-calendar-plus me-2"></i>
+              Register as Organizer
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer text-center text-muted">
+        <small>Demo: Use test@test.com / password123</small>
+      </div>
+    </div>
+  </div>
+</div>

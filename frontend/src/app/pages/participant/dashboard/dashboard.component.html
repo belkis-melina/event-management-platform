@@ -1,0 +1,41 @@
+﻿<!-- DASHBOARD PARTICIPANT - TRÈS SIMPLE -->
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <div class="display-1 text-primary mb-3">
+      <i class="fas fa-user"></i>
+    </div>
+    <h1 class="text-primary">ESPACE PARTICIPANT</h1>
+    <p class="lead">Bienvenue dans votre espace personnel</p>
+  </div>
+  
+  <div class="row justify-content-center">
+    <div class="col-md-4 mb-4">
+      <div class="card text-center border-primary">
+        <div class="card-body">
+          <i class="fas fa-calendar fa-3x text-primary mb-3"></i>
+          <h3 class="card-title">Événements</h3>
+          <p class="card-text">Découvrez et participez à des événements</p>
+          <a routerLink="/events" class="btn btn-primary">Explorer</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+      <div class="card text-center border-success">
+        <div class="card-body">
+          <i class="fas fa-ticket-alt fa-3x text-success mb-3"></i>
+          <h3 class="card-title">Mes inscriptions</h3>
+          <p class="card-text">Gérez vos participations</p>
+          <a routerLink="/part/reg" class="btn btn-success">Voir</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mt-5 text-center">
+    <div class="alert alert-info">
+      <h4 class="alert-heading">Statut : Participant</h4>
+      <p>Vous pouvez seulement participer aux événements, pas en créer.</p>
+    </div>
+  </div>
+</div>

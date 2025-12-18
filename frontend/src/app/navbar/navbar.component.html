@@ -1,0 +1,93 @@
+﻿<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">
+      <i class="fas fa-calendar-alt me-2"></i>
+      <strong>EventMaster</strong>
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Liens pour non-connectés -->
+      <ul class="navbar-nav me-auto" *ngIf="!isLoggedIn()">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active">
+            <i class="fas fa-home me-1"></i>Accueil
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/events" routerLinkActive="active">
+            <i class="fas fa-search me-1"></i>Explorer
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Liens pour participants -->
+      <ul class="navbar-nav me-auto" *ngIf="isLoggedIn() && getUserRole() === 'PARTICIPANT'">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/part/dash" routerLinkActive="active">
+            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/events" routerLinkActive="active">
+            <i class="fas fa-calendar me-1"></i>Événements
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/part/reg" routerLinkActive="active">
+            <i class="fas fa-ticket-alt me-1"></i>Mes inscriptions
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Liens pour organisateurs -->
+      <ul class="navbar-nav me-auto" *ngIf="isLoggedIn() && getUserRole() === 'ORGANIZER'">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/org/dash" routerLinkActive="active">
+            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/org/events" routerLinkActive="active">
+            <i class="fas fa-list me-1"></i>Mes événements
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/org/events/new" routerLinkActive="active">
+            <i class="fas fa-plus-circle me-1"></i>Créer
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Partie droite -->
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item" *ngIf="!isLoggedIn()">
+          <a class="btn btn-outline-light me-2" routerLink="/login">
+            <i class="fas fa-sign-in-alt me-1"></i>Connexion
+          </a>
+        </li>
+        <li class="nav-item dropdown" *ngIf="isLoggedIn()">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-user-circle me-1"></i>
+            {{ getUserEmail() || 'Mon compte' }}
+            <span class="badge ms-1" [ngClass]="getUserRole() === 'ORGANIZER' ? 'bg-warning' : 'bg-info'">
+              {{ getUserRole() === 'ORGANIZER' ? 'Organisateur' : 'Participant' }}
+            </span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#">
+              <i class="fas fa-user me-2"></i>Profil
+            </a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" (click)="logout()">
+              <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+            </a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

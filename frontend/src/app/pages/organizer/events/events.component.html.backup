@@ -1,0 +1,8 @@
+﻿<div class="container text-center py-5">
+  <i class="fas fa-calendar fa-4x text-info mb-4"></i>
+  <h1 class="display-4">{{ message }}</h1>
+  <p class="lead">Create and manage your events</p>
+  <a routerLink="/org/dash" class="btn btn-info mt-3">
+    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+  </a>
+</div>

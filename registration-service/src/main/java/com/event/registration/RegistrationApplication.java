@@ -1,0 +1,12 @@
+package com.event.registration;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class RegistrationApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(RegistrationApplication.class, args);
+        System.out.println("? Registration Service d?marr? sur le port 8083");
+    }
+}

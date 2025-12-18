@@ -1,0 +1,71 @@
+﻿<!-- DASHBOARD ORGANISATEUR - COMPLEXE -->
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <div class="display-1 text-warning mb-3">
+      <i class="fas fa-user-tie"></i>
+    </div>
+    <h1 class="text-warning">ESPACE ORGANISATEUR</h1>
+    <p class="lead">Gérez et créez vos événements</p>
+  </div>
+  
+  <!-- BOUTON PRINCIPAL ÉNORME -->
+  <div class="text-center my-5">
+    <a routerLink="/org/events/new" 
+       class="btn btn-warning btn-lg p-4 shadow" 
+       style="font-size: 1.8rem; min-width: 300px;">
+      <i class="fas fa-plus-circle fa-2x me-3"></i>
+      <strong>CRÉER UN ÉVÉNEMENT</strong>
+    </a>
+  </div>
+  
+  <div class="row mb-5">
+    <div class="col-md-3">
+      <div class="card bg-dark text-white text-center">
+        <div class="card-body">
+          <h5>Événements</h5>
+          <h1 class="display-4">{{ stats.totalEvents || 0 }}</h1>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-3">
+      <div class="card bg-danger text-white text-center">
+        <div class="card-body">
+          <h5>Participants</h5>
+          <h1 class="display-4">{{ stats.totalParticipants || 0 }}</h1>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-3">
+      <div class="card bg-info text-white text-center">
+        <div class="card-body">
+          <h5>À venir</h5>
+          <h1 class="display-4">{{ stats.upcomingEvents || 0 }}</h1>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-3">
+      <div class="card bg-success text-white text-center">
+        <div class="card-body">
+          <h5>Revenus (€)</h5>
+          <h1 class="display-4">{{ stats.revenue || 0 }}</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mt-5 text-center">
+    <div class="alert alert-warning">
+      <h4 class="alert-heading">Statut : Organisateur</h4>
+      <p>Vous avez le pouvoir de créer et gérer des événements !</p>
+      <hr>
+      <p class="mb-0">
+        <a routerLink="/org/events" class="btn btn-outline-warning">
+          <i class="fas fa-list me-2"></i>Voir tous mes événements
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
